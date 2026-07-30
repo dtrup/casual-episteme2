@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useNavigationStore } from '../stores/navigationStore';
-import { getCategoryById, getItemById, getItemBySlug, toSlug } from '../data';
+import { getCategoryById, getItemById, getItemBySlug } from '../data';
 
 /** Reserved top-level path segments that are NOT category IDs */
 const RESERVED = new Set(['graph', 'app', 'explorations']);
 
 /** Parse a URL pathname into navigation state */
-function parseUrl(pathname: string) {
+export function parseUrl(pathname: string) {
     const parts = pathname.split('/').filter(Boolean);
 
     if (parts.length === 0) return { contentType: 'master-index' as const };
@@ -65,7 +65,7 @@ function parseUrl(pathname: string) {
 export function buildUrl(state: {
     contentType: string;
     categoryId?: string | null;
-    itemId?: number | null;
+    itemId?: string | null;
     explorationSlug?: string | null;
 }): string {
     switch (state.contentType) {
@@ -75,13 +75,13 @@ export function buildUrl(state: {
             if (!state.itemId) return '/';
             const item = getItemById(state.itemId);
             if (!item) return '/';
-            return `/${item.categoryId}/${toSlug(item.name)}`;
+            return `/${item.categoryId}/${item.slug}`;
         }
         case 'interactive-app': {
             if (!state.categoryId) return '/';
             if (state.itemId) {
                 const appItem = getItemById(state.itemId);
-                if (appItem) return `/app/${state.categoryId}/${toSlug(appItem.name)}`;
+                if (appItem) return `/app/${state.categoryId}/${appItem.slug}`;
             }
             return `/app/${state.categoryId}`;
         }

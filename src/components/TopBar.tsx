@@ -1,117 +1,50 @@
-import { Moon, Sun, List, Share2 } from 'lucide-react';
-import { useThemeStore } from '../stores/themeStore';
-import { useNavigationStore } from '../stores/navigationStore';
+import { Network, FlaskConical, Map, Menu, PanelRight } from 'lucide-react';
 import { getCategoryById, getItemById } from '../data';
+import { useNavigationStore } from '../stores/navigationStore';
 
-export const TopBar = () => {
-    const { theme, toggleTheme } = useThemeStore();
-    const { categoryId, itemId, contentType, setMasterIndex, setItemGraph } = useNavigationStore();
+interface TopBarProps {
+    onToggleSidebar?: () => void;
+    onToggleContext?: () => void;
+}
 
-    const category = categoryId ? getCategoryById(categoryId) : null;
-    const item = itemId ? getItemById(itemId) : null;
-
-    const getBreadcrumb = () => {
-        if (contentType === 'master-index') {
-            return <span className="text-text-primary font-medium">Index</span>;
-        }
-        if (contentType === 'item-graph') {
-            return <span className="text-text-primary font-medium">Graph</span>;
-        }
-        if (contentType === 'interactive-app' && category) {
-            return (
-                <>
-                    <span className="text-text-muted">{category.name}</span>
-                    <span className="text-text-muted">/</span>
-                    <span className="text-text-primary font-medium">
-                        {item ? `${item.name} App` : 'Interactive App'}
-                    </span>
-                </>
-            );
-        }
-        if (contentType === 'category-overview' && category) {
-            return (
-                <>
-                    <span className="text-text-muted">Categories</span>
-                    <span className="text-text-muted">/</span>
-                    <span className="text-text-primary font-medium">{category.name}</span>
-                </>
-            );
-        }
-        if (contentType === 'item' && category && item) {
-            return (
-                <>
-                    <span className="text-text-muted">{category.name}</span>
-                    <span className="text-text-muted">/</span>
-                    <span className="text-text-primary font-medium">{item.name}</span>
-                </>
-            );
-        }
-        if (contentType === 'exploration') {
-            return <span className="text-text-primary font-medium">Exploration</span>;
-        }
-        return <span className="text-text-muted">Browse content by category</span>;
-    };
+export const TopBar = ({ onToggleSidebar, onToggleContext }: TopBarProps) => {
+    const navigation = useNavigationStore();
+    const category = navigation.categoryId ? getCategoryById(navigation.categoryId) : undefined;
+    const page = navigation.itemId ? getItemById(navigation.itemId) : undefined;
+    const labPage = getItemById('field-lab/the-three-scenario-simulator');
 
     return (
-        <header className="h-12 bg-bg-secondary border-b border-border-subtle flex items-center justify-between px-4">
-            {/* Left: Logo + Breadcrumb */}
-            <div className="flex items-center gap-4">
-                <button
-                    onClick={setMasterIndex}
-                    className="flex items-center gap-2 hover:opacity-80 transition-opacity group"
-                    aria-label="Go to Index"
-                >
-                    <div className="w-7 h-7 rounded-md bg-accent-primary flex items-center justify-center group-hover:scale-105 transition-transform">
-                        <span className="text-bg-primary font-bold text-xs">CE</span>
-                    </div>
-                    <span className="font-bold text-text-primary text-sm group-hover:underline">Content Explorer</span>
-                </button>
-
-                <div className="w-px h-5 bg-border-subtle" />
-
-                <div className="flex items-center gap-2 text-sm">
-                    {getBreadcrumb()}
-                </div>
+        <header className="h-14 shrink-0 border-b border-border-subtle bg-bg-primary/92 backdrop-blur-xl flex items-center px-3 md:px-5 gap-3 z-40">
+            <button className="md:hidden p-2 text-text-secondary" onClick={onToggleSidebar} aria-label="Open atlas navigation">
+                <Menu size={18} />
+            </button>
+            <button className="flex items-center gap-2 min-w-0" onClick={navigation.setMasterIndex}>
+                <span className="w-7 h-7 rounded-full border border-accent-tertiary/50 grid place-items-center bg-accent-tertiary/10">
+                    <Map size={15} className="text-accent-tertiary" />
+                </span>
+                <span className="hidden sm:block text-sm font-semibold tracking-tight">World-Answerable Agency</span>
+            </button>
+            <div className="hidden lg:flex items-center gap-2 text-xs text-text-muted min-w-0">
+                {category && <><span>/</span><span>{category.name}</span></>}
+                {page && <><span>/</span><span className="truncate max-w-[330px] text-text-secondary">{page.title}</span></>}
             </div>
-
-            {/* Center: View toggles */}
-            <div className="flex items-center gap-1">
-                <button
-                    onClick={setMasterIndex}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm transition-colors ${
-                        contentType === 'master-index'
-                            ? 'bg-accent-primary/20 text-accent-primary'
-                            : 'hover:bg-bg-surface text-text-muted hover:text-text-primary'
-                    }`}
-                    title="View all items"
-                >
-                    <List size={14} />
-                    Index
+            <nav className="ml-auto flex items-center gap-1" aria-label="Primary views">
+                <button onClick={navigation.setMasterIndex} className="atlas-top-action">
+                    <Map size={15} /><span className="hidden sm:inline">Atlas</span>
+                </button>
+                <button onClick={navigation.setItemGraph} className="atlas-top-action">
+                    <Network size={15} /><span className="hidden sm:inline">Relations</span>
                 </button>
                 <button
-                    onClick={setItemGraph}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm transition-colors ${
-                        contentType === 'item-graph'
-                            ? 'bg-accent-primary/20 text-accent-primary'
-                            : 'hover:bg-bg-surface text-text-muted hover:text-text-primary'
-                    }`}
-                    title="View relationship graph"
+                    onClick={() => labPage && (navigation.setCategory(labPage.categoryId), navigation.setItem(labPage.id))}
+                    className="atlas-top-action"
                 >
-                    <Share2 size={14} />
-                    Graph
+                    <FlaskConical size={15} /><span className="hidden sm:inline">Lab</span>
                 </button>
-            </div>
-
-            {/* Right: Theme toggle */}
-            <div className="flex items-center gap-2">
-                <button
-                    onClick={toggleTheme}
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-border-subtle hover:bg-bg-surface text-text-secondary hover:text-text-primary transition-colors text-sm"
-                >
-                    {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
-                    {theme === 'dark' ? 'Light' : 'Dark'}
+                <button className="xl:hidden atlas-top-action" onClick={onToggleContext} aria-label="Open context panel">
+                    <PanelRight size={16} />
                 </button>
-            </div>
+            </nav>
         </header>
     );
 };

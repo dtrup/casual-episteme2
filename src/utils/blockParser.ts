@@ -1,6 +1,6 @@
 export type BlockType = 'heading' | 'paragraph' | 'list' | 'code' | 'generated' | 'expansion' | 'note';
 
-export type ExpansionType = 'deepen' | 'widen' | 'ground' | 'examples' | 'challenge' | 'transversal';
+export type ExpansionType = 'deepen' | 'concretize' | 'trace' | 'probe' | 'ground' | 'challenge' | 'cross-scale';
 
 export interface ContentBlock {
     id: string;
@@ -24,7 +24,7 @@ export interface SavedNote {
     };
 }
 
-const EXPANSION_TYPES: ExpansionType[] = ['deepen', 'widen', 'ground', 'challenge', 'transversal'];
+const EXPANSION_TYPES: ExpansionType[] = ['deepen', 'concretize', 'trace', 'probe', 'ground', 'challenge', 'cross-scale'];
 
 export function parseMarkdownToBlocks(markdown: string, prefix: string = 'block'): ContentBlock[] {
     if (!markdown) return [];

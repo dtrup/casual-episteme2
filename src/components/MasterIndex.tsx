@@ -7,7 +7,7 @@ export const MasterIndex = () => {
 
     const totalItems = categories.reduce((sum, cat) => sum + cat.items.length, 0);
 
-    const handleItemClick = (categoryId: string, itemId: number) => {
+    const handleItemClick = (categoryId: string, itemId: string) => {
         setCategory(categoryId);
         setItem(itemId);
     };

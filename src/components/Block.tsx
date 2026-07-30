@@ -8,7 +8,7 @@ import { remarkMark } from 'remark-mark-highlight';
 import 'katex/dist/katex.min.css';
 import { cn } from '../utils/cn';
 import type { ContentBlock, ExpansionType } from '../utils/blockParser';
-import { ChevronDown, ChevronRight, ArrowLeftRight, BookOpen, Sword, RefreshCw, Trash2, List } from 'lucide-react';
+import { ChevronDown, ChevronRight, BookOpen, Sword, RefreshCw, Trash2, List, FlaskConical, Route } from 'lucide-react';
 
 // Ensure content has proper paragraph breaks for markdown rendering
 function ensureParagraphBreaks(content: string): string {
@@ -35,11 +35,12 @@ function ensureParagraphBreaks(content: string): string {
 
 const EXPANSION_CONFIG: Record<ExpansionType, { icon: any; label: string; color: string; bgColor: string }> = {
     deepen: { icon: ChevronDown, label: 'Deepened', color: 'text-blue-400', bgColor: 'bg-blue-500/10 border-blue-500/30' },
-    widen: { icon: ArrowLeftRight, label: 'Widened', color: 'text-purple-400', bgColor: 'bg-purple-500/10 border-purple-500/30' },
+    concretize: { icon: List, label: 'Concretized', color: 'text-emerald-400', bgColor: 'bg-emerald-500/10 border-emerald-500/30' },
+    trace: { icon: Route, label: 'Traced', color: 'text-purple-400', bgColor: 'bg-purple-500/10 border-purple-500/30' },
+    probe: { icon: FlaskConical, label: 'Probed', color: 'text-cyan-400', bgColor: 'bg-cyan-500/10 border-cyan-500/30' },
     ground: { icon: BookOpen, label: 'Grounded', color: 'text-amber-400', bgColor: 'bg-amber-500/10 border-amber-500/30' },
-    examples: { icon: List, label: 'Examples', color: 'text-emerald-400', bgColor: 'bg-emerald-500/10 border-emerald-500/30' },
     challenge: { icon: Sword, label: 'Challenged', color: 'text-red-400', bgColor: 'bg-red-500/10 border-red-500/30' },
-    transversal: { icon: RefreshCw, label: 'Transversal', color: 'text-teal-400', bgColor: 'bg-teal-500/10 border-teal-500/30' },
+    'cross-scale': { icon: RefreshCw, label: 'Cross-scale', color: 'text-teal-400', bgColor: 'bg-teal-500/10 border-teal-500/30' },
 };
 
 interface BlockProps {
@@ -259,8 +260,12 @@ export const Block = ({ block, onEdit, onSelect, onDelete }: BlockProps) => {
                             "mb-5"
     );
 
+    const headingId = block.type === 'heading'
+        ? block.content.toLowerCase().replace(/[^\w\s-]/g, '').replace(/\s+/g, '-')
+        : undefined;
+
     return (
-        <div className={blockMargin}>
+        <div className={blockMargin} id={headingId}>
             {renderContent()}
         </div>
     );

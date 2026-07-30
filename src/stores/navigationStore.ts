@@ -4,16 +4,16 @@ export type ContentType = 'item' | 'category-overview' | 'master-index' | 'item-
 
 interface NavigationState {
     categoryId: string | null;
-    itemId: number | null;
+    itemId: string | null;
     explorationSlug: string | null;
     contentType: ContentType;
     _hasHydrated: boolean;
     setCategory: (id: string) => void;
-    setItem: (id: number) => void;
+    setItem: (id: string) => void;
     setCategoryOverview: (categoryId: string) => void;
     setMasterIndex: () => void;
     setItemGraph: () => void;
-    setInteractiveApp: (categoryId: string, itemId?: number) => void;
+    setInteractiveApp: (categoryId: string, itemId?: string) => void;
     setExploration: (slug: string) => void;
     setHasHydrated: (hasHydrated: boolean) => void;
 }

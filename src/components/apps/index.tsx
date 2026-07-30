@@ -24,7 +24,7 @@ export const categoryAppRegistry: Record<string, ComponentType> = {
 };
 
 /** Registry mapping itemId to an item-specific app component */
-export const patternAppRegistry: Record<number, ComponentType> = {
+export const patternAppRegistry: Record<string, ComponentType> = {
     // Add item-level apps here, e.g.:
     // 1: MyItemApp,
 };
@@ -35,12 +35,12 @@ export function hasApp(categoryId: string): boolean {
 }
 
 /** Check if a specific item has its own app */
-export function hasPatternApp(itemId: number): boolean {
+export function hasPatternApp(itemId: string): boolean {
     return itemId in patternAppRegistry;
 }
 
 /** Get the app component for a category or item, or null */
-export function getApp(categoryId: string, itemId?: number | null): ComponentType | null {
+export function getApp(categoryId: string, itemId?: string | null): ComponentType | null {
     if (itemId && itemId in patternAppRegistry) {
         return patternAppRegistry[itemId];
     }
