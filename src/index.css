@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  /* Dark mode colors (default) */
+  --color-bg-primary: #0a0a0f;
+  --color-bg-secondary: #12121a;
+  --color-bg-surface: #1a1a24;
+  --color-bg-elevated: #22222e;
+
+  --color-text-primary: #e8e6e3;
+  --color-text-secondary: #a0a0a8;
+  --color-text-muted: #606068;
+
+  --color-accent-primary: #60d394;
+  --color-accent-secondary: #38bdf8;
+  --color-accent-tertiary: #fbbf24;
+
+  --color-border-subtle: rgba(255, 255, 255, 0.06);
+  --color-border-medium: rgba(255, 255, 255, 0.12);
+
+  --color-glass-bg: rgba(255, 255, 255, 0.03);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --shadow-soft: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-glow: 0 0 20px var(--color-accent-primary);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+  }
+
+  /* Light mode overrides */
+  :root.light {
+    color-scheme: light;
+    --color-bg-primary: #f8f9fa;
+    --color-bg-secondary: #ffffff;
+    --color-bg-surface: #f0f1f3;
+    --color-bg-elevated: #e8e9eb;
+
+    --color-text-primary: #1a1a2e;
+    --color-text-secondary: #4a4a5a;
+    --color-text-muted: #8a8a9a;
+
+    --color-accent-primary: #10b981;
+    --color-accent-secondary: #0ea5e9;
+    --color-accent-tertiary: #f59e0b;
+
+    --color-border-subtle: rgba(0, 0, 0, 0.06);
+    --color-border-medium: rgba(0, 0, 0, 0.12);
+
+    --color-glass-bg: rgba(255, 255, 255, 0.7);
+    --color-glass-border: rgba(0, 0, 0, 0.08);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  * {
+    border-color: var(--color-border-subtle);
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--color-glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--color-glass-border);
+  }
+
+  .glow {
+    box-shadow: 0 0 20px var(--color-accent-primary);
+    filter: drop-shadow(0 0 8px var(--color-accent-primary));
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-medium);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-muted);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 200ms ease-out;
+}
+
+/* Content prose styling */
+.prose-content p {
+  margin-bottom: 1.5rem !important;
+  line-height: 1.85 !important;
+}
+
+.prose-content p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.prose-content {
+  line-height: 1.85 !important;
+}
+
+/* Heading hierarchy - make section titles visually distinct */
+.prose h1 {
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  color: var(--color-text-primary) !important;
+  margin-top: 2.5rem !important;
+  margin-bottom: 1.5rem !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.2 !important;
+}
+
+.prose h2 {
+  font-size: 1.5rem !important;
+  font-weight: 600 !important;
+  color: var(--color-text-primary) !important;
+  margin-top: 2.5rem !important;
+  margin-bottom: 1rem !important;
+  padding-bottom: 0.5rem !important;
+  border-bottom: 1px solid var(--color-border-medium) !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.3 !important;
+}
+
+.prose h2::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 1em;
+  background: var(--color-accent-primary);
+  margin-right: 0.75rem;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.prose h3 {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: var(--color-text-primary) !important;
+  margin-top: 2rem !important;
+  margin-bottom: 0.75rem !important;
+  letter-spacing: -0.015em !important;
+}
+
+.prose h4 {
+  font-weight: 600 !important;
+  color: var(--color-text-secondary) !important;
+  margin-top: 1.5rem !important;
+  margin-bottom: 0.5rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.875rem !important;
+}
+
+/* First heading shouldn't have top margin */
+.prose > h1:first-child,
+.prose > h2:first-child,
+.prose > h3:first-child {
+  margin-top: 0 !important;
+}
